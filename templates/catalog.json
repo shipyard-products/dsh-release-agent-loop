@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "plugin": "@ai-workspace-lab/dsh-release-agent-loop",
+  "templates": [
+    {
+      "id": "release-closed-loop",
+      "category": "full-loop",
+      "title": "5-Platform Build, Test & Release Closed Loop",
+      "titleZh": "五端协同构建、测试与发布闭环（全流程）",
+      "supportedPlatforms": ["macos", "ios", "android", "windows", "linux"],
+      "defaultChannels": ["github", "appstore", "googleplay", "msstore", "distribution"],
+      "doc": "templates/release-closed-loop.md"
+    },
+    {
+      "id": "fastforge-5platform-build",
+      "category": "build",
+      "title": "Fastforge Hybrid Local+Remote 5-Platform Build & Test",
+      "titleZh": "Fastforge 本地 Mac + 远程 Linux/Win 五端构建与测试",
+      "supportedPlatforms": ["macos", "ios", "android", "windows", "linux"],
+      "defaultChannels": ["github", "s3", "r2"],
+      "doc": "templates/fastforge-5platform-build.md"
+    },
+    {
+      "id": "store-compliance-review",
+      "category": "compliance",
+      "title": "App Store, Google Play & Microsoft Store Compliance Audit",
+      "titleZh": "三端应用商店合规审计（Apple / Google Play / MS Store）",
+      "supportedPlatforms": ["ios", "macos", "android", "windows"],
+      "defaultChannels": ["appstore", "googleplay", "msstore"],
+      "doc": "templates/store-compliance-review.md"
+    },
+    {
+      "id": "distribution-gitops-sync",
+      "category": "distribution",
+      "title": "Distribution Catalog & GitOps Release Reconciliation",
+      "titleZh": "Distribution 分发目录与 GitOps 发布对账",
+      "supportedPlatforms": ["macos", "ios", "android", "windows", "linux"],
+      "defaultChannels": ["distribution", "github", "s3", "r2"],
+      "doc": "templates/distribution-gitops-sync.md"
+    },
+    {
+      "id": "hotfix-regression-loop",
+      "category": "hotfix",
+      "title": "Hotfix -> Multi-Platform Regression -> Immutable Patch Release",
+      "titleZh": "热修复 → 跨端回归测试 → 不可变补丁发版闭环",
+      "supportedPlatforms": ["macos", "ios", "android", "windows", "linux"],
+      "defaultChannels": ["github", "distribution"],
+      "doc": "templates/hotfix-regression-loop.md"
+    },
+    {
+      "id": "app-store-review-and-submission",
+      "category": "compliance",
+      "title": "3-Store App Review, Compliance & CUA-Assisted Submission",
+      "titleZh": "三端应用商店提审、合规核验与 CUA 辅助上架",
+      "supportedPlatforms": ["ios", "macos", "android", "windows"],
+      "defaultChannels": ["appstore", "googleplay", "msstore"],
+      "doc": "templates/app-store-review-and-submission.md"
+    }
+  ]
+}

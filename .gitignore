@@ -1,0 +1,10 @@
+node_modules/
+lib/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+release-reports/
+.env
+.env.*
+*.log
