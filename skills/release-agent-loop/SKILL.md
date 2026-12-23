@@ -21,3 +21,11 @@ Use this skill when running a coordinated multi-agent build, test, and release l
 - Never push directly to `main`.
 - Never overwrite or reuse an existing immutable release tag or build number.
 - Never write credentials, API keys, keystore passwords, or bearer tokens into logs or reports.
+- Never target HarmonyOS/OpenHarmony or republish archived packages (e.g., `openclaw-multi-session-plugins`).
+- Keep `https://xworktech.com/download?product=xconnect` strictly isolated from Agent plugin tabs to preserve Apple App Store review neutrality.
+
+## Verified Shipyard Execution Notes
+- **Canonical orgs**: `shipyard-products/*` (client apps & plugins), `shipyard-kit/*` (`portal`, `distribution`, `homebrew-tap`, `scoop-bucket`), `cloud-neutral-infra/*` (`gitops`).
+- **CI runners & Windows MSI**: `macos-14` is retired (use `macos-15`/`macos-latest`); cancel redundant `main` push runs on tagged SHAs and recover hosted macOS pool cancellations via `gh run rerun <runId> --failed`; pin WiX `5.0.2` for `<Files>` in `main.wxs` and check `$LASTEXITCODE`.
+- **Dual-mirror matrix & Portal registration**: Route `v*` tags to `stable` with full portal-required `platforms` fields (never `platforms: []`); register new `matrixPath` in both `shipyard-kit/portal` (`src/lib/download/channels-types.ts`) and `cloud-neutral-infra/gitops` (`download-channels-configmap.yaml`); map `xconnect-one` -> `?product=xconnect-zero`.
+- **NPM & plugin hosts**: Wait out `0.0.0-stage` CDN propagation on newly published npm packages; verify actual `integrations/` manifests before marking native `AGY` / `Codex` / `GPT Actions` plugin support.
