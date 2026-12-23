@@ -1,7 +1,7 @@
 # `distribution-gitops-sync` — Distribution 分发目录与 GitOps 发布对账
 
 ## 适用场景
-五端产物与商店提审就绪后，将版本号、Build 号、产物下载 URL 与 SHA256 同步至分发控制面（如 `ai-workspace-lab/distribution` / `ai-workspace-infra/distribution`）并完成公开链接抽检。
+五端产物与商店提审就绪后，将版本号、Build 号、产物下载 URL 与 SHA256 同步至分发控制面（如 `shipyard-kit/distribution`）并完成公开链接抽检。
 
 ## 核心红线
 1. 必须先在隔离 worktree 更新 `catalog/` 并通过仓库自带 schema / 链接校验。

@@ -31,7 +31,7 @@ export const inject: string[] = []
 export const Config = z.object({
   dshHome: z.string().default(''),
   workspaceRoot: z.string().default(''),
-  defaultDistributionRepo: z.string().default('ai-workspace-lab/distribution'),
+  defaultDistributionRepo: z.string().default('shipyard-kit/distribution'),
   reportsDir: z.const('release-reports').default('release-reports'),
   requireHumanApproval: z.boolean().default(true),
   minPlatformsForFullRelease: z.number().default(5),

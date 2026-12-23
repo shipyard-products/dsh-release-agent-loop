@@ -67,7 +67,7 @@ describe('ReleaseOrchestrator', () => {
       runId: run.id,
       status: 'publishing',
       humanApproved: true,
-      distributionPrUrl: 'https://github.com/ai-workspace-lab/distribution/pull/99',
+      distributionPrUrl: 'https://github.com/shipyard-kit/distribution/pull/99',
     })
     expect(publishing.status).toBe('publishing')
 
