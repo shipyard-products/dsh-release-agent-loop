@@ -1,35 +1,29 @@
-# `@ai-workspace-lab/dsh-release-agent-loop`
+[English](./README.md) | [简体中文](./README.zh.md)
 
-Optional standalone **Multi-Platform Build, Test & Release Orchestrator** plugin for DeepSeek Harness (`dsh`) / XWorkmate.
+# Release Agent Loop
 
-Designed to let **AgentTeams** dispatch all specialized agents collaboratively across **macOS, iOS, Android, Windows, and Linux**, backed by a curated **AgentTeams Scenario Template Catalog** (`templates/`), least-privilege tool policies, immutable release guards, and human-gated approval before publishing.
+An optional AgentTeams plugin for human-gated, multi-platform build and release workflows.
+
+![XWorkmate v1.2.7](https://img.shields.io/badge/XWorkmate-v1.2.7-1455aa) ![DSH 0.4.0-rc.1](https://img.shields.io/badge/DSH-0.4.0--rc.1-1455aa) ![Apache-2.0 AND MITNC](https://img.shields.io/badge/License-Apache--2.0%20AND%20MITNC-087554) ![No-Anthropic](https://img.shields.io/badge/No--Anthropic-087554) ![Desktop / Cloud-Web](https://img.shields.io/badge/Desktop-Cloud--Web-485569)
+
+## Showcase
+
+NEED_SCREENSHOT: add 1–3 synthetic-data screenshots under `docs/screenshots/` before Market listing.
 
 ## Features
 
-- **AgentTeams Scenario Template Catalog (`templates/`)**:
-  - `release-closed-loop` — 5-Platform Build, Test & Release Closed Loop
-  - `fastforge-5platform-build` — Fastforge Hybrid Local Mac + Remote Linux/Windows Build & Test
-  - `store-compliance-review` — Apple App Store / Google Play / Microsoft Store Compliance Audit
-  - `distribution-gitops-sync` — Distribution Catalog & GitOps Release Reconciliation
-  - `hotfix-regression-loop` — Hotfix -> Multi-Platform Regression -> Immutable Patch Release
-- **6 Registered Global DSH Tools**:
-  - `release_preflight_check`
-  - `release_list_templates`
-  - `release_create_run`
-  - `release_update_platform`
-  - `release_write_report`
-  - `release_get_status`
-- **Immutable Release & Compliance Guardrails**:
-  - Rejects duplicate `(appRepo, tag, buildNumber)` releases once `released`.
-  - Validates 64-character SHA256 digests on every artifact.
-  - Enforces `awaiting_human_approval` (`humanApproved: true`) before publishing.
-  - Redacts Bearer tokens, GitHub tokens, Vault tokens, and private keys in Markdown release reports.
-- **Bot Team Web UI Slot (`bot-team.sections`)**:
-  - Displays the AgentTeams Scenario Template Catalog, host capability pills, one-click dry-run initialization, and live 5-platform status badges.
+- Includes five AgentTeams scenario templates for release, build, compliance, distribution reconciliation, and hotfix regression.
+- Registers six DSH tools for preflight, templates, run creation, platform updates, report writing, and status.
+- Enforces artifact SHA-256 checks, duplicate-release guards, and human approval before publishing.
+- Redacts credential patterns from generated reports and requires least-privilege host configuration.
 
 ## Installation
 
-Add to your DSH `cordis.patch.yml` (or copy `cordis.patch.yml` from this package):
+```sh
+dsh plugin add @ai-workspace-lab/dsh-release-agent-loop
+```
+
+In DSH Market (`dshmarket`), search for the package, install it in the active profile, and enable it. For manual registration, use the included patch:
 
 ```yaml
 - insert:
@@ -37,9 +31,20 @@ Add to your DSH `cordis.patch.yml` (or copy `cordis.patch.yml` from this package
       name: '@ai-workspace-lab/dsh-release-agent-loop'
 ```
 
-## Development
+## Compatibility
 
-```bash
-pnpm install
-pnpm run check
-```
+| Component | Target |
+| --- | --- |
+| DSH | 0.4.0-rc.1 |
+| XWorkmate | v1.2.7 |
+| Node.js | ≥22 |
+| Desktop | Supported with a local DSH host |
+| Cloud-Web | Web client injection is configured; deployment-specific validation is pending |
+
+## License & Compliance
+
+Original project code is proposed under [Apache-2.0](./LICENSE) AND [LicenseRef-MITNC-1.0](./LICENSE-MITNC-1.0). The MITNC addendum is source-available and restricts Anthropic and its affiliates; the combined license is not OSI-approved open source. Upstream and third-party notices remain intact. The plugin does not depend on an Anthropic SDK or model and does not require Claude Code. Example configuration contains no credentials.
+
+## About XWorkmate
+
+[XWorkmate](https://xworktech.com/products/xworkmate/) is an open-source DeepSeek Harness distribution. This optional plugin targets XWorkmate v1.2.7 and DSH 0.4.0-rc.1.
