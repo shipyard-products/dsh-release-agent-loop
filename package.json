@@ -1,6 +1,6 @@
 {
   "name": "@ai-workspace-lab/dsh-release-agent-loop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Optional standalone Multi-Platform Build, Test & Release AgentTeams plugin for DeepSeek Harness (dsh) / XWorkmate, featuring a curated AgentTeams Scenario Template Catalog, Fastforge 5-platform orchestration (macOS, iOS, Android, Windows, Linux), store compliance auditing, and distribution catalog verification.",
   "license": "Apache-2.0 AND LicenseRef-MITNC-1.0",
   "type": "module",
@@ -30,8 +30,8 @@
     "LICENSE",
     "LICENSE-MITNC-1.0",
     "NOTICE",
-    "docs/screenshots/README.md",
-    "docs/dshmarket-entry.json"
+    "docs/dshmarket-entry.json",
+    "docs/screenshots/overview.png"
   ],
   "publishConfig": {
     "access": "public"

@@ -8,7 +8,9 @@ An optional AgentTeams plugin for human-gated, multi-platform build and release 
 
 ## Showcase
 
-NEED_SCREENSHOT: add 1–3 synthetic-data screenshots under `docs/screenshots/` before Market listing.
+![Multi-platform release templates](./docs/screenshots/overview.png)
+
+XWorkmate.app runtime · Cloud-Web · isolated demo profile
 
 ## Features
 

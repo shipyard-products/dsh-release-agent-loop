@@ -12,7 +12,8 @@
     "Source-Available-MITNC"
   ],
   "homepage": "https://xworktech.com/products/xworkmate/",
-  "screenshots": [],
-  "screenshotStatus": "NEED_SCREENSHOT",
+  "screenshots": [
+    "https://raw.githubusercontent.com/shipyard-products/dsh-release-agent-loop/main/docs/screenshots/overview.png"
+  ],
   "summary": "AgentTeams templates for guarded multi-platform build and release workflows."
 }
