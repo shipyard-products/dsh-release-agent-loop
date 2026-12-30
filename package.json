@@ -17,7 +17,8 @@
     "./package.json": "./package.json",
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./skills/*": "./skills/*",
-    "./templates/*": "./templates/*"
+    "./templates/*": "./templates/*",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
     "lib",
@@ -31,7 +32,8 @@
     "LICENSE-MITNC-1.0",
     "NOTICE",
     "docs/dshmarket-entry.json",
-    "docs/screenshots/overview.png"
+    "docs/screenshots/overview.png",
+    "locale/*.json"
   ],
   "publishConfig": {
     "access": "public"

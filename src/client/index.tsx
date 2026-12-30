@@ -1,3 +1,4 @@
+import { bindLocale } from './locale.js'
 import { createElement, type ReactElement } from 'react'
 import type { Context } from '@deepseek-ai/cordis'
 import { ReleaseTeamsSection } from './ReleaseTeamsSection.js'
@@ -34,9 +35,10 @@ interface ClientContextLike {
   effect(fn: () => (() => void) | void, label?: string): void
 }
 
-export const inject = ['slots']
+export const inject = ['slots', 'locale']
 
 export function apply(ctx: Context): void {
+  bindLocale(ctx)
   const client = ctx as unknown as ClientContextLike
   if (!client.slots) return
 

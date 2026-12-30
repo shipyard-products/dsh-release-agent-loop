@@ -59,6 +59,10 @@ export const RELEASE_LOOP_CSS = `
   opacity: 0.75;
 }
 .dsh-release-loop-btn {
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
   border: 1px solid var(--border-color, #475569);
   border-radius: 8px;
   padding: 6px 10px;
