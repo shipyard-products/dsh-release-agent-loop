@@ -48,3 +48,5 @@ dsh plugin add @ai-workspace-lab/dsh-release-agent-loop
 ## 关于 XWorkmate
 
 [XWorkmate](https://xworktech.com/products/xworkmate/) 是 DeepSeek Harness 开源发行版。本可选插件面向 XWorkmate v1.2.7 和 DSH 0.4.0-rc.1。
+
+Desktop / Cloud-Web · Apache-2.0 + MITNC-1.0 · No-Anthropic (DSH plugin)

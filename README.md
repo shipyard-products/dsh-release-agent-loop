@@ -48,3 +48,5 @@ Original project code is proposed under [Apache-2.0](./LICENSE) AND [LicenseRef-
 ## About XWorkmate
 
 [XWorkmate](https://xworktech.com/products/xworkmate/) is an open-source DeepSeek Harness distribution. This optional plugin targets XWorkmate v1.2.7 and DSH 0.4.0-rc.1.
+
+Desktop / Cloud-Web · Apache-2.0 + MITNC-1.0 · No-Anthropic (DSH plugin)
