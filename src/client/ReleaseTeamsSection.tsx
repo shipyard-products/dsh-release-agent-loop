@@ -1,3 +1,4 @@
+import { useChinese } from './locale.js'
 import { useCallback, useEffect, useState, type ReactElement } from 'react'
 import { RELEASE_SCENARIO_TEMPLATES } from '../templates.js'
 import type {
@@ -24,12 +25,13 @@ const PLATFORM_LABELS: Readonly<Record<ReleasePlatform, string>> = {
 }
 
 export function ReleaseTeamsSection(props: ReleaseTeamsSectionProps): ReactElement {
+  const zh = useChinese()
   const [status, setStatus] = useState<ReleaseLoopStatus | null>(null)
   const [templates, setTemplates] = useState<readonly ReleaseScenarioTemplate[]>(
     RELEASE_SCENARIO_TEMPLATES,
   )
   const [busy, setBusy] = useState(false)
-  const [notice, setNotice] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | readonly [string, string] | null>(null)
 
   const refresh = useCallback(async () => {
     try {
@@ -55,7 +57,7 @@ export function ReleaseTeamsSection(props: ReleaseTeamsSectionProps): ReactEleme
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       await navigator.clipboard.writeText(tpl.starterPrompt).catch(() => undefined)
     }
-    setNotice(`Selected template "${tpl.id}" and copied /agent-teams starter prompt.`)
+    setNotice([`已选择模板 ${tpl.id} 并复制 /agent-teams 启动提示词。`, `Selected template "${tpl.id}" and copied /agent-teams starter prompt.`])
   }
 
   const handleCreateDryRun = async (): Promise<void> => {
@@ -68,7 +70,7 @@ export function ReleaseTeamsSection(props: ReleaseTeamsSectionProps): ReactEleme
         version: '1.1.5',
         buildNumber: Math.max(24, (status?.counts.total ?? 0) + 24),
       })
-      setNotice(`Initialized 5-platform release run ${run.id} (${run.tag}).`)
+      setNotice([`已初始化五平台发布任务 ${run.id}（${run.tag}）。`, `Initialized 5-platform release run ${run.id} (${run.tag}).`])
       await refresh()
     } catch (err) {
       setNotice(err instanceof Error ? err.message : String(err))
@@ -84,11 +86,10 @@ export function ReleaseTeamsSection(props: ReleaseTeamsSectionProps): ReactEleme
       <div className="dsh-release-loop-header">
         <div>
           <h3 className="dsh-release-loop-title">
-            AgentTeams Multi-Platform Release &amp; Compliance Catalog
+            {zh ? `多平台发布与合规团队` : `AgentTeams Multi-Platform Release & Compliance Catalog`}
           </h3>
           <p className="dsh-release-loop-subtitle">
-            Orchestrate macOS, iOS, Android, Windows &amp; Linux build, test, store compliance, and
-            Distribution PR reconciliation.
+            {zh ? `协调 macOS、iOS、Android、Windows 和 Linux 构建、测试、商店合规及分发 PR 对账。` : `Orchestrate macOS, iOS, Android, Windows & Linux build, test, store compliance, and Distribution PR reconciliation.`}
           </p>
         </div>
         <button
@@ -97,33 +98,33 @@ export function ReleaseTeamsSection(props: ReleaseTeamsSectionProps): ReactEleme
           disabled={busy}
           onClick={() => void handleCreateDryRun()}
         >
-          {busy ? 'Creating…' : 'Init 5-Platform Release Run'}
+          {busy ? (zh ? '创建中…' : 'Creating…') : (zh ? '初始化五平台发布任务' : 'Init 5-Platform Release Run')}
         </button>
       </div>
 
       <div className="dsh-release-loop-pills">
         <span className={`dsh-release-loop-pill ${caps?.subagentAcp ? 'is-ready' : ''}`}>
-          ACP Subagents: {caps?.subagentAcp ? 'Ready' : 'Optional'}
+          {zh ? `ACP 子代理：` : `ACP Subagents:`} {caps?.subagentAcp ? (zh ? '就绪' : 'Ready') : (zh ? '可选' : 'Optional')}
         </span>
         <span className={`dsh-release-loop-pill ${caps?.workbenchAnalytics ? 'is-ready' : ''}`}>
-          Workbench Kanban: {caps?.workbenchAnalytics ? 'Ready' : 'Optional'}
+          {zh ? `工作台看板：` : `Workbench Kanban:`} {caps?.workbenchAnalytics ? (zh ? '就绪' : 'Ready') : (zh ? '可选' : 'Optional')}
         </span>
         <span className="dsh-release-loop-pill is-ready">
-          Templates: {templates.length}
+          {zh ? `模板数：` : `Templates:`} {templates.length}
         </span>
         <span className="dsh-release-loop-pill">
-          Runs: {status?.counts.total ?? 0}
+          {zh ? `运行次数：` : `Runs:`} {status?.counts.total ?? 0}
         </span>
       </div>
 
-      {notice ? <p className="dsh-release-loop-subtitle">{notice}</p> : null}
+      {notice ? <p className="dsh-release-loop-subtitle">{typeof notice === 'string' ? notice : notice[zh ? 0 : 1]}</p> : null}
 
       <div className="dsh-release-loop-grid">
         {templates.map((tpl) => (
           <div key={tpl.id} className="dsh-release-loop-tpl">
             <div className="dsh-release-loop-tpl-id">{tpl.id}</div>
-            <strong>{tpl.titleZh}</strong>
-            <div className="dsh-release-loop-subtitle">{tpl.summaryZh}</div>
+            <strong>{zh ? tpl.titleZh : tpl.title}</strong>
+            <div className="dsh-release-loop-subtitle">{zh ? tpl.summaryZh : tpl.summary}</div>
             <div className="dsh-release-loop-pills">
               {tpl.supportedPlatforms.map((platform) => (
                 <span key={platform} className="dsh-release-loop-pill">
@@ -136,7 +137,7 @@ export function ReleaseTeamsSection(props: ReleaseTeamsSectionProps): ReactEleme
               className="dsh-release-loop-btn"
               onClick={() => void handleLaunchTemplate(tpl)}
             >
-              Use /agent-teams --profile {tpl.id}
+              {zh ? `使用 /agent-teams --profile ${tpl.id}` : `Use /agent-teams --profile ${tpl.id}`}
             </button>
           </div>
         ))}
